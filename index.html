@@ -21,10 +21,100 @@
   html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #e6f0fb; }
   iframe { position: fixed; inset: 0; width: 100%; height: 100%; height: 100dvh; border: 0; display: block;
            padding-top: env(safe-area-inset-top); box-sizing: border-box; background: #e6f0fb; }
+  .np { position: fixed; left: 12px; right: 12px; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 10; max-width: 440px; margin: 0 auto;
+         background: #fff; color: #10233d; border-radius: 16px; box-shadow: 0 10px 40px rgba(6,42,80,.28); padding: 16px 18px;
+         font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  .np h3 { margin: 0 0 6px; font-size: 17px; }
+  .np p { margin: 0 0 12px; }
+  .np .b { display: flex; gap: 10px; flex-wrap: wrap; }
+  .np button { font: inherit; font-weight: 600; border: 0; border-radius: 10px; padding: 10px 16px; cursor: pointer; }
+  .np .ok { background: #24306b; color: #fff; flex: 1; }
+  .np .no { background: #e6f0fb; color: #10233d; }
+  .np[hidden] { display: none; }
+  @media (prefers-color-scheme: dark) { .np { background: #1b2238; color: #e8eefc; } .np .no { background: #2a3450; color: #e8eefc; } }
 </style>
 </head>
 <body>
 <iframe src="https://script.google.com/macros/s/AKfycbzs_h4yoZzMjuE3zyTc-wI7QHqY2A_zqqdQHt2JQPjMqVVC367FrVNKQNAiLwUaibbVZA/exec"
         title="Munkaszervező" allow="clipboard-write; fullscreen" allowfullscreen></iframe>
+<div class="np" id="np" hidden role="dialog" aria-live="polite"></div>
+<script>
+(function () {
+  var ua = navigator.userAgent, ios = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+  var canPush = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+  var box = document.getElementById('np'), app = null, reg = null, timer = null;
+  function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+  function recent(k, days) { var t = +ls(k) || 0; return Date.now() - t < days * 864e5; }
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').then(function (r) { reg = r; }).catch(function () {});
+
+  function clearBadge() {
+    try { if (navigator.clearAppBadge) navigator.clearAppBadge().catch(function () {}); } catch (e) {}
+    try { if (window.caches) caches.open('msz-badge').then(function (c) { return c.delete('n'); }); } catch (e) {}
+    if (reg && reg.getNotifications) reg.getNotifications().then(function (l) { l.forEach(function (n) { n.close(); }); }).catch(function () {});
+  }
+  clearBadge();
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') clearBadge(); });
+
+  function show(html) { box.innerHTML = html; box.hidden = false; }
+  function hide() { box.hidden = true; box.innerHTML = ''; }
+  function toast(t) { show('<p style="margin:0">' + t + '</p>'); clearTimeout(timer); timer = setTimeout(hide, 4000); }
+  function devName() {
+    if (/iPhone/.test(ua)) return 'iPhone'; if (/iPad/.test(ua) || (ios && !/iPhone/.test(ua))) return 'iPad';
+    if (/Android/.test(ua)) return 'Android'; if (/Macintosh/.test(ua)) return 'Mac'; if (/Windows/.test(ua)) return 'Windows'; return 'Egyéb';
+  }
+  function keyBytes(b64) { var s = b64.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; var r = atob(s), a = new Uint8Array(r.length); for (var i = 0; i < r.length; i++) a[i] = r.charCodeAt(i); return a; }
+
+  function sync(force) {
+    if (!app || !app.key) return;
+    navigator.serviceWorker.ready.then(function (r) {
+      return r.pushManager.getSubscription().then(function (s) {
+        if (s && ls('msz_push_key') === app.key) return s;
+        var go = function () { return r.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: keyBytes(app.key) }); };
+        return s ? s.unsubscribe().then(go, go) : go();
+      });
+    }).then(function (s) {
+      ls('msz_push_key', app.key);
+      app.src.postMessage({ msz: 'sub', sub: JSON.parse(JSON.stringify(s)), dev: devName(), force: !!force }, '*');
+    }).catch(function (e) { if (force) toast('Nem sikerült bekapcsolni az értesítést (' + (e && e.message || e) + ').'); });
+  }
+
+  function ask() {
+    show('<h3>🔔 Kérsz értesítést?</h3><p>Szólunk a telefonodon, ha megjelenik az új beosztás, ha döntés született a módosítási kérelmedről, ' +
+         'vagy ha közeleg az igényleadás határideje. Újdonság esetén piros szám jelenik meg a Munkaszervező ikonján.</p>' +
+         '<div class="b"><button class="ok" id="np-ok">Bekapcsolom</button><button class="no" id="np-no">Most nem</button></div>');
+    document.getElementById('np-no').onclick = function () { ls('msz_np_no', String(Date.now())); hide(); };
+    document.getElementById('np-ok').onclick = function () {
+      hide();
+      Notification.requestPermission().then(function (p) {
+        if (p === 'granted') sync(true);
+        else { ls('msz_np_no', String(Date.now())); toast('Rendben. Később a telefon Beállításaiban kapcsolhatod be az értesítést.'); }
+      });
+    };
+  }
+  function iosHint() {
+    show('<h3>🔔 Értesítések iPhone-on</h3><p>Ha értesítést szeretnél kapni, tedd ki a Munkaszervezőt a kezdőképernyőre: ' +
+         'koppints a <b>Megosztás</b> gombra, majd <b>Főképernyőhöz adás</b>. Utána az ikonról nyisd meg.</p>' +
+         '<div class="b"><button class="no" id="np-no">Rendben</button></div>');
+    document.getElementById('np-no').onclick = function () { ls('msz_np_ios', String(Date.now())); hide(); };
+  }
+
+  window.addEventListener('message', function (e) {
+    if (!/^https:\/\/[a-z0-9.-]+\.googleusercontent\.com$/.test(e.origin)) return;
+    var d = e.data || {};
+    if (d.msz === 'app') {
+      if (!d.in) { app = null; hide(); return; }
+      app = { src: e.source, key: String(d.key || '') };
+      if (!app.key) return;
+      if (!canPush) { if (ios && !standalone && !recent('msz_np_ios', 30)) iosHint(); return; }
+      if (Notification.permission === 'granted') sync(false);
+      else if (Notification.permission === 'default' && !recent('msz_np_no', 30)) ask();
+    } else if (d.msz === 'saved') {
+      if (d.ok && !d.quiet) toast('✓ Értesítések bekapcsolva ezen az eszközön.');
+      else if (!d.ok) toast('Nem sikerült menteni: ' + (d.err || 'hiba'));
+    }
+  });
+})();
+</script>
 </body>
 </html>
