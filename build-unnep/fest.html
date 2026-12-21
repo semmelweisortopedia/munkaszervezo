@@ -7,36 +7,24 @@
 .fest-on .app{background:transparent}
 .fest-ic{position:relative;display:block;width:max-content;margin:4px auto 10px}
 .fest-ic .lgicon{margin:0}
-.fest-hd{position:relative;display:inline-block;flex:0 0 auto}
-.fest-hd .hdricon{display:block}
-.fest-hat svg,.fest-side svg{display:block;width:100%;height:auto}
 .fest-trp{display:block}
-.fest-hat{position:absolute;pointer-events:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
-.fest-ic .fest-hat{width:74px;left:-26px;top:-38px;transform:rotate(-24deg)}
-.fest-hd .fest-hat{width:44px;left:-16px;top:-23px;transform:rotate(-24deg)}
-.fest-ny .fest-ic .fest-hat{width:46px;left:-14px;top:-44px;transform:rotate(-18deg)}
-.fest-ny .fest-hd .fest-hat{width:28px;left:-9px;top:-27px;transform:rotate(-18deg)}
-@media (max-width:560px){.fest-hd .fest-hat{width:36px;left:-13px;top:-19px}.fest-ny .fest-hd .fest-hat{width:23px;left:-7px;top:-22px}}
 .fest-side{position:absolute;bottom:-4px;width:58px;pointer-events:none}
+.fest-side svg{display:block;width:100%;height:auto}
 .fest-side.l{left:-84px}.fest-side.r{right:-84px}
-.fest-ny .fest-side{bottom:14px;width:70px}.fest-ny .fest-side.l{left:-92px}.fest-ny .fest-side.r{right:-92px;transform:scaleX(-1)}
+.fest-ny .fest-side{bottom:24px;width:70px}.fest-ny .fest-side.l{left:-92px}.fest-ny .fest-side.r{right:-96px}
 .fest-greet{text-align:center;margin:-2px 0 12px;font-weight:800;font-size:17px;letter-spacing:.2px}
 .fest-xmas .fest-greet{color:#b3202a}
 .fest-ny .fest-greet{background:linear-gradient(90deg,#c58a00,#e2b23a,#c58a00);-webkit-background-clip:text;background-clip:text;color:transparent}
 .fest-greet small{display:block;font-weight:600;font-size:13px;color:var(--muted);-webkit-text-fill-color:var(--muted);margin-top:2px}
 .fest-on .card.login{box-shadow:0 18px 50px rgba(0,0,0,.28)}
 .fest-ny .fest-trp{display:inline-block;animation:fest-toot 2.4s ease-in-out infinite;transform-origin:85% 60%}
-.fest-ny .fest-side.r .fest-trp{animation-delay:1.2s}
 @keyframes fest-toot{0%,70%,100%{transform:rotate(0)}78%{transform:rotate(-8deg) scale(1.06)}86%{transform:rotate(4deg)}}
 @media (prefers-reduced-motion:reduce){.fest-ny .fest-trp{animation:none}}
 @media (prefers-color-scheme:dark){.fest-xmas .fest-greet{color:#ff8a8f}}
 </style>
 <script>
 (function(){
-  var HAT='<svg viewBox="0 0 120 92" xmlns="http://www.w3.org/2000/svg"><path d="M14 70 C24 34 52 8 86 10 C104 11 112 24 110 40 C100 30 88 28 80 34 C72 44 70 58 72 70 Z" fill="#d42a33"/><path d="M14 70 C24 34 52 8 86 10 C70 18 48 40 40 70 Z" fill="#ef4b52" opacity=".55"/><rect x="4" y="62" width="82" height="22" rx="11" fill="#fff"/><rect x="4" y="62" width="82" height="8" rx="4" fill="#e9eef5"/><circle cx="108" cy="44" r="11" fill="#fff"/><circle cx="104" cy="41" r="4" fill="#e9eef5"/></svg>';
-  var PHAT='<svg viewBox="0 0 60 90" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="fpc"><path d="M30 8 L54 82 Q30 90 6 82 Z"/></clipPath></defs><path d="M30 8 L54 82 Q30 90 6 82 Z" fill="#24306b"/><g clip-path="url(#fpc)" fill="#e2b23a"><rect x="-10" y="28" width="90" height="9" transform="rotate(-18 30 30)"/><rect x="-10" y="52" width="90" height="9" transform="rotate(-18 30 55)"/><rect x="-10" y="76" width="90" height="9" transform="rotate(-18 30 80)"/></g><circle cx="12" cy="40" r="2.5" fill="#fff"/><circle cx="44" cy="62" r="2.5" fill="#ff5d8f"/><circle cx="30" cy="8" r="8" fill="#ff5d8f"/><circle cx="27" cy="5" r="3" fill="#ff9bb8"/><path d="M4 82 Q30 92 56 82" stroke="#e2b23a" stroke-width="5" fill="none" stroke-linecap="round"/></svg>';
   var TREE='<svg viewBox="0 0 60 84" xmlns="http://www.w3.org/2000/svg"><rect x="25" y="68" width="10" height="12" rx="2" fill="#7a4a24"/><path d="M30 12 L52 44 H40 L56 70 H4 L20 44 H8 Z" fill="#1f8a4c"/><path d="M30 12 L52 44 H40 L56 70 H30 Z" fill="#17703d"/><path d="M14 52 Q30 60 46 50" stroke="#e2b23a" stroke-width="2.4" fill="none"/><path d="M18 34 Q30 40 42 33" stroke="#e2b23a" stroke-width="2.2" fill="none"/><circle cx="22" cy="46" r="3" fill="#e63946"/><circle cx="38" cy="40" r="3" fill="#4cc9f0"/><circle cx="30" cy="58" r="3.2" fill="#f4d35e"/><circle cx="16" cy="64" r="3" fill="#4cc9f0"/><circle cx="44" cy="64" r="3" fill="#e63946"/><circle cx="27" cy="30" r="2.6" fill="#f4d35e"/><path d="M30 1 L32.9 8 L40.5 8.3 L34.6 13 L36.6 20.3 L30 16.2 L23.4 20.3 L25.4 13 L19.5 8.3 L27.1 8 Z" fill="#ffcc33" stroke="#e0a800" stroke-width="1"/></svg>';
-  var GIFT='<svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="26" width="44" height="30" rx="3" fill="#d42a33"/><rect x="4" y="18" width="52" height="12" rx="3" fill="#ef4b52"/><rect x="26" y="18" width="8" height="38" fill="#ffcc33"/><path d="M30 18 C20 4 8 10 16 18 Z M30 18 C40 4 52 10 44 18 Z" fill="#ffcc33" stroke="#e0a800" stroke-width="1"/></svg>';
   var HORN='<svg viewBox="0 0 90 60" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="fhc"><path d="M8 30 L62 10 Q70 30 62 50 Z"/></clipPath></defs><path d="M8 30 L62 10 Q70 30 62 50 Z" fill="#e2b23a"/><g clip-path="url(#fhc)" fill="#24306b"><rect x="22" y="0" width="7" height="60" transform="rotate(12 25 30)"/><rect x="40" y="0" width="7" height="60" transform="rotate(12 43 30)"/></g><ellipse cx="62" cy="30" rx="5" ry="20" fill="#ff5d8f"/><rect x="0" y="27" width="12" height="6" rx="3" fill="#24306b"/><path d="M68 18 l14 -8 M70 30 h16 M68 42 l14 8" stroke="#e2b23a" stroke-width="3" stroke-linecap="round"/></svg>';
 
   function mode(){
@@ -57,17 +45,10 @@
     var li=login.querySelector('img.lgicon');
     if(li&&!li.parentNode.classList.contains('fest-ic')){
       var w=document.createElement('span');w.className='fest-ic';li.parentNode.insertBefore(w,li);w.appendChild(li);
-      w.insertAdjacentHTML('beforeend','<span class="fest-hat">'+(M==='xmas'?HAT:PHAT)+'</span>'+
-        (M==='xmas'?'<span class="fest-side l">'+TREE+'</span><span class="fest-side r" style="width:46px;right:-70px">'+GIFT+'</span>'
-                   :'<span class="fest-side l"><span class="fest-trp">'+HORN+'</span></span><span class="fest-side r"><span class="fest-trp">'+HORN+'</span></span>'));
+      w.insertAdjacentHTML('beforeend',M==='xmas'?'<span class="fest-side l">'+TREE+'</span>':'<span class="fest-side r"><span class="fest-trp">'+HORN+'</span></span>');
       var y=new Date().getMonth()===11?new Date().getFullYear()+1:new Date().getFullYear();
       w.insertAdjacentHTML('afterend',M==='xmas'?'<div class="fest-greet">Kellemes karácsonyi ünnepeket!<small>a Klinika minden munkatársának</small></div>'
                                               :'<div class="fest-greet">Boldog új évet! BÚÉK '+y+'!<small>sikerekben gazdag új esztendőt kívánunk</small></div>');
-    }
-    var hi=document.querySelector('#app .hdr img.hdricon');
-    if(hi&&!hi.parentNode.classList.contains('fest-hd')){
-      var h=document.createElement('span');h.className='fest-hd';hi.parentNode.insertBefore(h,hi);h.appendChild(hi);
-      h.insertAdjacentHTML('beforeend','<span class="fest-hat">'+(M==='xmas'?HAT:PHAT)+'</span>');
     }
   }
   function off(){
