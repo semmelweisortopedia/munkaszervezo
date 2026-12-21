@@ -18,8 +18,8 @@
 <meta name="msapplication-TileColor" content="#062a50">
 <meta name="msapplication-TileImage" content="seokm-192.png">
 <script>
-/* ünnepi böngészőfül-ikon: dec. 27-ig karácsony, dec. 31–jan. 1. újév, máskor a megszokott */
-(function(){var d=new Date(),m=d.getMonth()+1,n=d.getDate(),k=(m===12&&n<=27)?'xmas':((m===12&&n===31)||(m===1&&n===1))?'ny':'';
+/* ünnepi böngészőfül-ikon: dec. 27-ig karácsony, dec. 31–jan. 8. újév, máskor a megszokott */
+(function(){var d=new Date(),m=d.getMonth()+1,n=d.getDate(),k=(m===12&&n<=27)?'xmas':((m===12&&n===31)||(m===1&&n<=8))?'ny':'';
 if(!k)return;var l=document.querySelectorAll('link[rel="icon"]');for(var i=0;i<l.length;i++){var s=l[i].getAttribute('sizes');
 l[i].setAttribute('type','image/png');l[i].href='unnep/'+k+'-'+(s==='192x192'?'192':'32')+'.png';}})();
 </script>

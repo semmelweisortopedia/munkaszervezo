@@ -1,4 +1,4 @@
-<!-- v-unnep: ideiglenes ünnepi belépőképernyő (dec. 27-ig karácsony, dec. 31–jan. 1. újév), utána magától kikapcsol -->
+<!-- v-unnep: ideiglenes ünnepi belépőképernyő (dec. 27-ig karácsony, dec. 31–jan. 8. újév), utána magától kikapcsol -->
 <style>
 .fest-on #app{position:relative;z-index:1}
 .fest-cv{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
@@ -32,7 +32,7 @@
     if(o==='xmas'||o==='ny')return o; if(o==='off')return '';
     var d=new Date(),m=d.getMonth()+1,n=d.getDate();
     if(m===12&&n<=27)return 'xmas';
-    if((m===12&&n===31)||(m===1&&n===1))return 'ny';
+    if((m===12&&n===31)||(m===1&&n<=8))return 'ny';
     return '';
   }
   var M=mode(); if(!M)return;
